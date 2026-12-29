@@ -8,7 +8,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 page-title">
       <div>
         <h3>Users</h3>
-        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Dashboard</a></li><li class="breadcrumb-item active">Users</li></ol></nav>
+        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item active">Users</li></ol></nav>
       </div>
       <button class="btn btn-primary btn-sm px-3" data-create><i class="bi bi-person-plus me-1"></i>Add User</button>
     </div>

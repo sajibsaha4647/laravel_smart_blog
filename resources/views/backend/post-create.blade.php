@@ -9,9 +9,9 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 page-title">
       <div>
         <h3>Add New Post</h3>
-        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Dashboard</a></li><li class="breadcrumb-item"><a href="posts.html">Posts</a></li><li class="breadcrumb-item active">Create</li></ol></nav>
+        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item"><a href="{{ route('admin.posts.index') }}">Posts</a></li><li class="breadcrumb-item active">Create</li></ol></nav>
       </div>
-      <a href="posts.html" class="btn btn-light btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to Posts</a>
+      <a href="{{ route('admin.posts.index') }}" class="btn btn-light btn-sm"><i class="bi bi-arrow-left me-1"></i>Back to Posts</a>
     </div>
 
     <!-- Form completion progress -->
@@ -215,7 +215,7 @@
   }
   $('removeImg').addEventListener('click', () => { imageData = null; $('uploadBox').classList.add('d-none'); $('fileInput').value = ''; updateProgress(); });
 
-  // Save post into the same list used by posts.html
+  // Save post into the same list used by the posts page
   function savePost(status) {
     const posts = JSON.parse(localStorage.getItem('wl_posts') || 'null') || SEED_POSTS;
     posts.unshift({
@@ -244,7 +244,7 @@
         savePost(form.elements.status.value);
         btnLoading(btn, false);
         toast('Post published successfully!');
-        setTimeout(() => location.href = 'posts.html', 1200);
+        setTimeout(() => location.href = '{{ route('admin.posts.index') }}', 1200);
       }
     }, 600);
   });

@@ -16,7 +16,7 @@
       </div>
       <div class="d-flex gap-2">
         <select class="form-select form-select-sm" style="width:auto"><option>Last 12 months</option><option>Last 30 days</option><option>Last 7 days</option></select>
-        <a href="post-create.html" class="btn btn-primary btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>New Post</a>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-primary btn-sm px-3"><i class="bi bi-plus-lg me-1"></i>New Post</a>
       </div>
     </div>
 
@@ -118,15 +118,15 @@
     <div class="row g-4">
       <div class="col-xl-8">
         <div class="card">
-          <div class="card-header d-flex justify-content-between align-items-center"><span>Recent Posts</span><a href="posts.html" class="btn btn-sm btn-light">View All</a></div>
+          <div class="card-header d-flex justify-content-between align-items-center"><span>Recent Posts</span><a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light">View All</a></div>
           <div class="table-responsive">
             <table class="table table-hover mb-0">
               <thead><tr><th>Post</th><th>Category</th><th>Views</th><th>Status</th><th class="text-end">Action</th></tr></thead>
               <tbody>
-                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/santorini/120/90" class="thumb" alt=""><div><div class="fw-semibold">Sunsets in Santorini</div><small class="text-muted">Dec 18, 2026</small></div></div></td><td>Europe</td><td>12,480</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="posts.html" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
-                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/bali/120/90" class="thumb" alt=""><div><div class="fw-semibold">10 Hidden Waterfalls in Bali</div><small class="text-muted">Dec 12, 2026</small></div></div></td><td>Asia</td><td>18,902</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="posts.html" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
-                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/maldives/120/90" class="thumb" alt=""><div><div class="fw-semibold">Maldives on a Budget</div><small class="text-muted">Dec 20, 2026</small></div></div></td><td>Asia</td><td>—</td><td><span class="badge bg-warning-subtle text-warning-emphasis">Draft</span></td><td class="text-end"><a href="posts.html" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
-                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/patagonia/120/90" class="thumb" alt=""><div><div class="fw-semibold">Trekking Patagonia</div><small class="text-muted">Dec 05, 2026</small></div></div></td><td>Adventure</td><td>9,311</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="posts.html" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
+                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/santorini/120/90" class="thumb" alt=""><div><div class="fw-semibold">Sunsets in Santorini</div><small class="text-muted">Dec 18, 2026</small></div></div></td><td>Europe</td><td>12,480</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
+                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/bali/120/90" class="thumb" alt=""><div><div class="fw-semibold">10 Hidden Waterfalls in Bali</div><small class="text-muted">Dec 12, 2026</small></div></div></td><td>Asia</td><td>18,902</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
+                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/maldives/120/90" class="thumb" alt=""><div><div class="fw-semibold">Maldives on a Budget</div><small class="text-muted">Dec 20, 2026</small></div></div></td><td>Asia</td><td>—</td><td><span class="badge bg-warning-subtle text-warning-emphasis">Draft</span></td><td class="text-end"><a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
+                <tr><td><div class="d-flex align-items-center gap-3"><img src="https://picsum.photos/seed/patagonia/120/90" class="thumb" alt=""><div><div class="fw-semibold">Trekking Patagonia</div><small class="text-muted">Dec 05, 2026</small></div></div></td><td>Adventure</td><td>9,311</td><td><span class="badge bg-success-subtle text-success">Published</span></td><td class="text-end"><a href="{{ route('admin.posts.index') }}" class="btn btn-sm btn-light action-btn"><i class="bi bi-pencil"></i></a></td></tr>
               </tbody>
             </table>
           </div>

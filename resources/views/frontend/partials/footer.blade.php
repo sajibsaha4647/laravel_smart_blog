@@ -7,8 +7,8 @@
         <p>Inspiring journeys and honest travel guides from around the globe since 2014.</p>
         <div class="social"><a href="#"><i class="bi bi-facebook"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-twitter-x"></i></a><a href="#"><i class="bi bi-youtube"></i></a></div>
       </div>
-      <div class="col-6 col-lg-2"><h5>Explore</h5><ul class="list-unstyled"><li class="mb-2"><a href="index.html">Home</a></li><li class="mb-2"><a href="blog.html">Blog</a></li><li class="mb-2"><a href="about.html">About</a></li><li class="mb-2"><a href="contact.html">Contact</a></li></ul></div>
-      <div class="col-6 col-lg-2"><h5>Categories</h5><ul class="list-unstyled"><li class="mb-2"><a href="blog.html">Asia</a></li><li class="mb-2"><a href="blog.html">Europe</a></li><li class="mb-2"><a href="blog.html">Adventure</a></li><li class="mb-2"><a href="blog.html">Food</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h5>Explore</h5><ul class="list-unstyled"><li class="mb-2"><a href="{{ route('home') }}">Home</a></li><li class="mb-2"><a href="{{ route('blog.index') }}">Blog</a></li><li class="mb-2"><a href="{{ route('about') }}">About</a></li><li class="mb-2"><a href="{{ route('contact') }}">Contact</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h5>Categories</h5><ul class="list-unstyled"><li class="mb-2"><a href="{{ route('blog.index') }}">Asia</a></li><li class="mb-2"><a href="{{ route('blog.index') }}">Europe</a></li><li class="mb-2"><a href="{{ route('blog.index') }}">Adventure</a></li><li class="mb-2"><a href="{{ route('blog.index') }}">Food</a></li></ul></div>
       <div class="col-lg-4"><h5>Instagram</h5>
         <div class="row g-2 gallery">
           <div class="col-4"><img src="https://picsum.photos/seed/ig1/200/200" style="height:80px" alt=""></div>

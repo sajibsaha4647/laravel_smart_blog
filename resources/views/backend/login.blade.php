@@ -44,7 +44,7 @@
     const btn = document.getElementById('loginBtn');
     btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
     document.getElementById('loginProg').classList.remove('d-none');
-    setTimeout(() => location.href = 'index.html', 1200);
+    setTimeout(() => location.href = '{{ route('admin.dashboard') }}', 1200);
   });
 </script>
 @endpush

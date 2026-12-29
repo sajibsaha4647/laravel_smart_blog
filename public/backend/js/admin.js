@@ -17,28 +17,28 @@ const SEED_POSTS = [
 // ---------- Sidebar menu ----------
 const NAV = [
   { h: 'Main' },
-  { href: 'index.html', icon: 'speedometer2', label: 'Dashboard' },
+  { href: '/admin', icon: 'speedometer2', label: 'Dashboard' },
   { h: 'Content' },
-  { href: 'posts.html', icon: 'file-earmark-text', label: 'All Posts' },
-  { href: 'post-create.html', icon: 'plus-square', label: 'Add New Post' },
-  { href: 'categories.html', icon: 'tags', label: 'Categories' },
-  { href: 'comments.html', icon: 'chat-dots', label: 'Comments', badge: '5', badgeClass: 'bg-danger' },
+  { href: '/admin/posts', icon: 'file-earmark-text', label: 'All Posts' },
+  { href: '/admin/posts/create', icon: 'plus-square', label: 'Add New Post' },
+  { href: '/admin/categories', icon: 'tags', label: 'Categories' },
+  { href: '/admin/comments', icon: 'chat-dots', label: 'Comments', badge: '5', badgeClass: 'bg-danger' },
   { h: 'Management' },
-  { href: 'users.html', icon: 'people', label: 'Users' },
-  { href: 'ui-elements.html', icon: 'ui-checks-grid', label: 'UI Elements', badge: 'New', badgeClass: 'bg-success' },
-  { href: 'settings.html', icon: 'gear', label: 'Settings' },
+  { href: '/admin/users', icon: 'people', label: 'Users' },
+  { href: '/admin/ui-elements', icon: 'ui-checks-grid', label: 'UI Elements', badge: 'New', badgeClass: 'bg-success' },
+  { href: '/admin/settings', icon: 'gear', label: 'Settings' },
   { h: 'Super Admin' },
-  { href: 'roles.html', icon: 'shield-lock', label: 'Roles & Permissions', badge: 'SA', badgeClass: 'bg-warning text-dark' },
+  { href: '/admin/roles', icon: 'shield-lock', label: 'Roles & Permissions', badge: 'SA', badgeClass: 'bg-warning text-dark' },
   { h: 'Account' },
-  { href: 'login.html', icon: 'box-arrow-right', label: 'Logout' },
+  { href: '/admin/login', icon: 'box-arrow-right', label: 'Logout' },
 ];
 
 function buildLayout() {
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.replace(/\/$/, '') || '/';
   const sidebar = document.getElementById('sidebar');
   if (sidebar) {
     sidebar.innerHTML = `
-      <a href="index.html" class="brand"><span class="logo"><i class="bi bi-globe-americas"></i></span><span class="label">Wanderlust</span></a>
+      <a href="/admin" class="brand"><span class="logo"><i class="bi bi-globe-americas"></i></span><span class="label">Wanderlust</span></a>
       <nav>${NAV.map(n => n.h
         ? `<div class="menu-heading">${n.h}</div>`
         : `<a class="nav-link ${page === n.href ? 'active' : ''}" href="${n.href}" title="${n.label}">
@@ -65,14 +65,14 @@ function buildLayout() {
         <i class="bi bi-search"></i><input class="form-control" placeholder="Search anything...">
       </div>
       <div class="ms-auto d-flex align-items-center gap-2">
-        <a href="../travel-blog-frontend/index.html" target="_blank" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1"><i class="bi bi-box-arrow-up-right"></i> View Site</a>
+        <a href="/" target="_blank" class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex align-items-center gap-1"><i class="bi bi-box-arrow-up-right"></i> View Site</a>
         <div class="dropdown">
           <button class="icon-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="dot"></span></button>
           <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="width:300px">
             <div class="p-3 border-bottom fw-semibold">Notifications</div>
-            <a class="dropdown-item py-2 small" href="comments.html"><i class="bi bi-chat-dots text-primary me-2"></i>5 new comments awaiting approval</a>
-            <a class="dropdown-item py-2 small" href="users.html"><i class="bi bi-person-plus text-success me-2"></i>New author registered: Emily</a>
-            <a class="dropdown-item py-2 small" href="posts.html"><i class="bi bi-graph-up-arrow text-warning me-2"></i>"Bali Waterfalls" is trending</a>
+            <a class="dropdown-item py-2 small" href="/admin/comments"><i class="bi bi-chat-dots text-primary me-2"></i>5 new comments awaiting approval</a>
+            <a class="dropdown-item py-2 small" href="/admin/users"><i class="bi bi-person-plus text-success me-2"></i>New author registered: Emily</a>
+            <a class="dropdown-item py-2 small" href="/admin/posts"><i class="bi bi-graph-up-arrow text-warning me-2"></i>"Bali Waterfalls" is trending</a>
             <a class="dropdown-item text-center small py-2 border-top" href="#">View all</a>
           </div>
         </div>
@@ -83,10 +83,10 @@ function buildLayout() {
             <i class="bi bi-chevron-down small d-none d-lg-block"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2"></i>My Profile</a></li>
-            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Settings</a></li>
+            <li><a class="dropdown-item" href="/admin/settings"><i class="bi bi-person me-2"></i>My Profile</a></li>
+            <li><a class="dropdown-item" href="/admin/settings"><i class="bi bi-gear me-2"></i>Settings</a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            <li><a class="dropdown-item text-danger" href="/admin/login"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
           </ul>
         </div>
       </div>`;

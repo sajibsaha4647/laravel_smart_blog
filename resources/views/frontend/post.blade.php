@@ -90,9 +90,9 @@
         </div>
         <div class="widget">
           <h5>Related Posts</h5>
-          <div class="recent-post d-flex gap-3 mb-3"><img src="https://picsum.photos/seed/swissalps/200/200" alt=""><div><a href="post.html" class="text-dark text-decoration-none fw-semibold small">Swiss Alps by Train</a><div class="post-meta small">Nov 11, 2026</div></div></div>
-          <div class="recent-post d-flex gap-3 mb-3"><img src="https://picsum.photos/seed/italianfood/200/200" alt=""><div><a href="post.html" class="text-dark text-decoration-none fw-semibold small">Eating Our Way Through Tuscany</a><div class="post-meta small">Oct 25, 2026</div></div></div>
-          <div class="recent-post d-flex gap-3"><img src="https://picsum.photos/seed/paris/200/200" alt=""><div><a href="post.html" class="text-dark text-decoration-none fw-semibold small">48 Hours in Paris</a><div class="post-meta small">Dec 15, 2026</div></div></div>
+          <div class="recent-post d-flex gap-3 mb-3"><img src="https://picsum.photos/seed/swissalps/200/200" alt=""><div><a href="{{ route('blog.show') }}" class="text-dark text-decoration-none fw-semibold small">Swiss Alps by Train</a><div class="post-meta small">Nov 11, 2026</div></div></div>
+          <div class="recent-post d-flex gap-3 mb-3"><img src="https://picsum.photos/seed/italianfood/200/200" alt=""><div><a href="{{ route('blog.show') }}" class="text-dark text-decoration-none fw-semibold small">Eating Our Way Through Tuscany</a><div class="post-meta small">Oct 25, 2026</div></div></div>
+          <div class="recent-post d-flex gap-3"><img src="https://picsum.photos/seed/paris/200/200" alt=""><div><a href="{{ route('blog.show') }}" class="text-dark text-decoration-none fw-semibold small">48 Hours in Paris</a><div class="post-meta small">Dec 15, 2026</div></div></div>
         </div>
         <div class="widget newsletter p-4">
           <h5 class="border-0 ps-0 text-white">Newsletter</h5>

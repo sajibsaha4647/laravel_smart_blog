@@ -11,7 +11,7 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 page-title">
       <div>
         <h3><i class="bi bi-shield-lock text-primary me-2"></i>Roles &amp; Permissions</h3>
-        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Dashboard</a></li><li class="breadcrumb-item">Super Admin</li><li class="breadcrumb-item active">Roles &amp; Permissions</li></ol></nav>
+        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item">Super Admin</li><li class="breadcrumb-item active">Roles &amp; Permissions</li></ol></nav>
       </div>
       <div class="d-flex gap-2">
         <button class="btn btn-outline-secondary btn-sm" id="resetDefaults"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset to defaults</button>

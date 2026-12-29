@@ -11,12 +11,12 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 page-title">
       <div>
         <h3>All Posts</h3>
-        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Dashboard</a></li><li class="breadcrumb-item active">Posts</li></ol></nav>
+        <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item active">Posts</li></ol></nav>
       </div>
       <div class="d-flex gap-2">
         <button class="btn btn-outline-secondary btn-sm" id="exportBtn" data-loading-text="Exporting..."><i class="bi bi-download me-1"></i>Export CSV</button>
         <button class="btn btn-primary btn-sm px-3" data-create><i class="bi bi-plus-lg me-1"></i>Quick Add</button>
-        <a href="post-create.html" class="btn btn-dark btn-sm px-3"><i class="bi bi-pencil-square me-1"></i>Full Editor</a>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-dark btn-sm px-3"><i class="bi bi-pencil-square me-1"></i>Full Editor</a>
       </div>
     </div>
 

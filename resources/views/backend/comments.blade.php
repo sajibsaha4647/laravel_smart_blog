@@ -9,7 +9,7 @@
   <main class="content">
     <div class="page-title mb-4">
       <h3>Comments</h3>
-      <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Dashboard</a></li><li class="breadcrumb-item active">Comments</li></ol></nav>
+      <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item active">Comments</li></ol></nav>
     </div>
 
     <div class="card">
