@@ -7,7 +7,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="css/admin.css" rel="stylesheet">
+  <link href="{{ asset('backend/css/admin.css')  }}" rel="stylesheet">
   <style>
     .role-card { border-top: 4px solid var(--rc, var(--primary)); transition: transform .2s, box-shadow .2s; }
     .role-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15,23,42,.08); }
@@ -29,7 +29,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="js/admin.js"></script>
+<script src="{{ asset('backend/js/admin.js') }}}}"></script>
 
 @stack('script')
 
