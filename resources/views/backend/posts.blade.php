@@ -1,16 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Posts | Wanderlust Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="css/admin.css" rel="stylesheet">
-</head>
-<body>
-<aside id="sidebar" class="sidebar"></aside>
+
+@extends('backend.layouts.app')
+
+@section('title', 'All Posts')
+
+@section('content')
+@include('backend.partials.sidebar')
 <div class="main">
   <header id="topbar"></header>
   <main class="content">
@@ -91,9 +85,10 @@
   <div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-4 overflow-hidden" id="viewBody"></div></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/admin.js"></script>
-<script>
+
+@endsection
+@push('script')
+    <script>
   const statusBadge = s => ({
     Published: '<span class="badge bg-success-subtle text-success"><i class="bi bi-check-circle me-1"></i>Published</span>',
     Draft: '<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-pencil me-1"></i>Draft</span>',
@@ -172,5 +167,4 @@
     }, 900);
   });
 </script>
-</body>
-</html>
+@endpush

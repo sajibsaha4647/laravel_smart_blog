@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comments | Wanderlust Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="css/admin.css" rel="stylesheet">
-</head>
-<body>
-<aside id="sidebar" class="sidebar"></aside>
+@extends('backend.layouts.app')
+
+@section('title', 'Comments')
+
+@section('content')
+@include('backend.partials.sidebar')
 <div class="main">
   <header id="topbar"></header>
   <main class="content">
@@ -57,8 +50,10 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/admin.js"></script>
+@endsection
+
+
+@push('script')
 <script>
   const badge = {
     Pending: '<span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-hourglass-split me-1"></i>Pending</span>',
@@ -99,5 +94,4 @@
     if (s) { crud.find(s.dataset.spam).status = 'Spam'; crud.save(); crud.render(); toast('Marked as spam', 'warning'); }
   });
 </script>
-</body>
-</html>
+@endpush

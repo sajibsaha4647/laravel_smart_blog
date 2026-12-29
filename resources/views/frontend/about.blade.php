@@ -1,10 +1,10 @@
 @extends('frontend.layouts.app')
 
-@section('title','Wanderlust | Travel Blog')
+@section('title', 'About Us | Wanderlust')      {{-- about --}}
 
 @section('content')
 
-@extends('frontend.partials.header')
+@include('frontend.partials.header', ['title' => 'About Us', 'image' => 'https://picsum.photos/seed/aboutheader/1600/600'])
 
 <!-- Story -->
 <section class="section">

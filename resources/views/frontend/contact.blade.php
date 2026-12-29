@@ -1,9 +1,9 @@
 @extends('frontend.layouts.app')
 
-@section('title','Wanderlust | Travel Blog')
+@section('title', 'Contact | Wanderlust')       {{-- contact --}}
 
 @section('content')
-@extends('frontend.partials.header')
+@include('frontend.partials.header', ['title' => 'Get In Touch', 'image' => 'https://picsum.photos/seed/contactheader/1600/600'])
 <section class="section">
   <div class="container">
     <div class="row g-4 mb-5 text-center">

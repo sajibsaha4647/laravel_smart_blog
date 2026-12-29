@@ -20,7 +20,7 @@
 <button id="backToTop" class="btn btn-accent"><i class="bi bi-arrow-up"></i></button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
  <script src="{{ asset('frontend/js/main.js') }}"></script>
-<script>
+{{-- <script>
   // Category filter + live search
   const items = document.querySelectorAll('#postGrid [data-cat]');
   document.querySelectorAll('#filters button').forEach(btn => btn.addEventListener('click', () => {
@@ -33,6 +33,8 @@
     const q = e.target.value.toLowerCase();
     items.forEach(i => i.classList.toggle('d-none', !i.textContent.toLowerCase().includes(q)));
   });
-</script>
+</script> --}}
+
+@stack('scripts')
 </body>
 </html>

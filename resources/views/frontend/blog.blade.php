@@ -1,9 +1,9 @@
 @extends('frontend.layouts.app')
 
-@section('title','Wanderlust | Travel Blog')
+@section('title', 'Blog | Wanderlust')          {{-- blog --}}
 
 @section('content')
-@extends('frontend.partials.header')
+@include('frontend.partials.header', ['title' => 'Travel Blog', 'image' => 'https://picsum.photos/seed/blogheader/1600/600'])
 <section class="section">
   <div class="container">
     <div class="row g-5">
@@ -77,3 +77,20 @@
 
 
 @endsection
+
+@push('scripts')
+<script>
+  // Category filter + live search
+  const items = document.querySelectorAll('#postGrid [data-cat]');
+  document.querySelectorAll('#filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(b => { b.classList.remove('btn-brand'); b.classList.add('btn-outline-secondary'); });
+    btn.classList.add('btn-brand'); btn.classList.remove('btn-outline-secondary');
+    const f = btn.dataset.filter;
+    items.forEach(i => i.classList.toggle('d-none', f !== 'all' && i.dataset.cat !== f));
+  }));
+  document.getElementById('searchInput').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    items.forEach(i => i.classList.toggle('d-none', !i.textContent.toLowerCase().includes(q)));
+  });
+</script>
+@endpush
