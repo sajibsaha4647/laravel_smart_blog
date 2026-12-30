@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,9 +27,17 @@ Route::view('/contact', 'frontend.contact')->name('contact');
 |--------------------------------------------------------------------------
 */
 
-Route::view('/admin/login', 'backend.login')->name('admin.login');
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::view('/', 'backend.index')->name('dashboard');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AuthController::class, 'create'])->name('admin.login');
+    Route::post('/admin/login', [AuthController::class, 'store'])->middleware('throttle:5,1')->name('admin.login.store');
+});
+
+// Route::view('/admin/login', 'backend.login')->name('admin.login');
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Super Admin|Editor|Author'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
+
+Route::view('/', 'backend.index')->name('dashboard');
     Route::view('/posts', 'backend.posts')->name('posts.index');
     Route::view('/posts/create', 'backend.post-create')->name('posts.create');
     Route::view('/categories', 'backend.categories')->name('categories.index');
