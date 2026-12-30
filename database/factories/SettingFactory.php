@@ -2,13 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\settings;
+use App\Models\Setting;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<settings>
+ * @extends Factory<Setting>
  */
-class SettingsFactory extends Factory
+class SettingFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -18,7 +18,8 @@ class SettingsFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'key' => fake()->unique()->slug(3),
+            'value' => fake()->sentence(),
         ];
     }
 }
