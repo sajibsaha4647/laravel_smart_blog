@@ -1,4 +1,3 @@
-
 @extends('backend.layouts.app')
 
 @section('title', 'Settings')
@@ -17,15 +16,14 @@
       <div class="col-lg-3">
         <div class="card">
           <div class="card-body text-center">
-            <img src="https://i.pravatar.cc/200?img=15" class="rounded-circle mb-3" width="100" height="100" alt="">
-            <h6 class="mb-0">Imran Hossain</h6><small class="text-muted">Administrator</small>
-            <div class="mt-3 text-start small"><div class="d-flex justify-content-between mb-1"><span>Profile</span><strong>85%</strong></div><div class="progress" style="height:6px"><div class="progress-bar bg-primary" style="width:85%"></div></div></div>
+            <i class="bi bi-person-circle text-muted" style="font-size:4rem"></i>
+            <h6 class="mb-0">User name</h6><small class="text-muted">Role</small>
           </div>
           <div class="list-group list-group-flush nav" role="tablist">
-            <button class="list-group-item list-group-item-action active" data-bs-toggle="list" data-bs-target="#general"><i class="bi bi-sliders me-2"></i>General</button>
-            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#profile"><i class="bi bi-person me-2"></i>Profile</button>
-            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#security"><i class="bi bi-shield-lock me-2"></i>Security</button>
-            <button class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#notify"><i class="bi bi-bell me-2"></i>Notifications</button>
+            <button type="button" class="list-group-item list-group-item-action active" data-bs-toggle="list" data-bs-target="#general"><i class="bi bi-sliders me-2"></i>General</button>
+            <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#profile"><i class="bi bi-person me-2"></i>Profile</button>
+            <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#security"><i class="bi bi-shield-lock me-2"></i>Security</button>
+            <button type="button" class="list-group-item list-group-item-action" data-bs-toggle="list" data-bs-target="#notify"><i class="bi bi-bell me-2"></i>Notifications</button>
           </div>
         </div>
       </div>
@@ -33,56 +31,69 @@
       <div class="col-lg-9">
         <div class="tab-content">
           <div class="tab-pane fade show active" id="general">
-            <form class="card settings-form" novalidate>
+            <form class="card" method="POST" action="#">
               <div class="card-header">General Settings</div>
               <div class="card-body row g-3">
-                <div class="col-md-6"><label class="form-label">Site Title</label><input class="form-control" value="Wanderlust" required></div>
-                <div class="col-md-6"><label class="form-label">Tagline</label><input class="form-control" value="Every journey begins with a single step"></div>
-                <div class="col-md-6"><label class="form-label">Admin Email</label><input type="email" class="form-control" value="admin@wanderlust.com" required></div>
-                <div class="col-md-6"><label class="form-label">Timezone</label><select class="form-select"><option>Asia/Dhaka (GMT+6)</option><option>UTC</option><option>Europe/London</option></select></div>
-                <div class="col-md-6"><label class="form-label">Posts per page</label><input type="number" class="form-control" value="9" min="1"></div>
-                <div class="col-md-6"><label class="form-label">Default category</label><select class="form-select"><option>Asia</option><option>Europe</option><option>Adventure</option></select></div>
-                <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="m1"><label class="form-check-label" for="m1">Maintenance mode</label></div></div>
+                <div class="col-md-6"><label class="form-label" for="site_name">Site Title</label><input type="text" name="site_name" id="site_name" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label" for="site_tagline">Tagline</label><input type="text" name="site_tagline" id="site_tagline" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="contact_email">Contact Email</label><input type="email" name="contact_email" id="contact_email" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label" for="contact_phone">Contact Phone</label><input type="text" name="contact_phone" id="contact_phone" class="form-control"></div>
+                <div class="col-12"><label class="form-label" for="contact_address">Contact Address</label><input type="text" name="contact_address" id="contact_address" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="posts_per_page">Posts per page</label><input type="number" name="posts_per_page" id="posts_per_page" class="form-control" min="1"></div>
+                <div class="col-md-6"><label class="form-label" for="timezone">Timezone</label>
+                  <select name="timezone" id="timezone" class="form-select">
+                    <option value="Asia/Dhaka">Asia/Dhaka</option>
+                    <option value="UTC">UTC</option>
+                    <option value="Europe/London">Europe/London</option>
+                  </select>
+                </div>
+                <div class="col-md-6"><label class="form-label" for="default_category_id">Default category</label>
+                  <select name="default_category_id" id="default_category_id" class="form-select">
+                    <option value="">Select category...</option>
+                  </select>
+                </div>
+                <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="maintenance_mode" value="1" id="maintenance_mode"><label class="form-check-label" for="maintenance_mode">Maintenance mode</label></div></div>
               </div>
-              <div class="card-footer bg-transparent text-end"><button class="btn btn-primary px-4" data-loading-text="Saving...">Save Changes</button></div>
+              <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary px-4">Save Changes</button></div>
             </form>
           </div>
+
           <div class="tab-pane fade" id="profile">
-            <form class="card settings-form" novalidate>
+            <form class="card" method="POST" action="#">
               <div class="card-header">Profile</div>
               <div class="card-body row g-3">
-                <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" value="Imran Hossain" required></div>
-                <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" value="imran@wanderlust.com" required></div>
-                <div class="col-12"><label class="form-label">Bio</label><textarea class="form-control" rows="3">Full-time traveller, part-time photographer.</textarea></div>
-                <div class="col-md-6"><label class="form-label">Instagram</label><div class="input-group"><span class="input-group-text"><i class="bi bi-instagram"></i></span><input class="form-control" value="@wanderlust"></div></div>
-                <div class="col-md-6"><label class="form-label">Website</label><div class="input-group"><span class="input-group-text"><i class="bi bi-link-45deg"></i></span><input class="form-control" value="wanderlust.com"></div></div>
+                <div class="col-md-6"><label class="form-label" for="name">Full Name</label><input type="text" name="name" id="name" class="form-control" required></div>
+                <div class="col-md-6"><label class="form-label" for="email">Email</label><input type="email" name="email" id="email" class="form-control" required></div>
+                <div class="col-12"><label class="form-label" for="bio">Bio</label><textarea name="bio" id="bio" class="form-control" rows="3"></textarea></div>
+                <div class="col-md-6"><label class="form-label" for="instagram">Instagram</label><input type="text" name="instagram" id="instagram" class="form-control"></div>
+                <div class="col-md-6"><label class="form-label" for="website">Website</label><input type="text" name="website" id="website" class="form-control"></div>
               </div>
-              <div class="card-footer bg-transparent text-end"><button class="btn btn-primary px-4" data-loading-text="Saving...">Update Profile</button></div>
+              <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary px-4">Update Profile</button></div>
             </form>
           </div>
+
           <div class="tab-pane fade" id="security">
-            <form class="card settings-form" novalidate id="pwForm">
+            <form class="card" method="POST" action="#">
               <div class="card-header">Change Password</div>
               <div class="card-body row g-3">
-                <div class="col-12"><label class="form-label">Current Password</label><input type="password" class="form-control" required></div>
-                <div class="col-md-6"><label class="form-label">New Password</label><input type="password" class="form-control" id="newPw" minlength="8" required>
-                  <div class="progress mt-2" style="height:6px"><div class="progress-bar" id="pwBar" style="width:0%"></div></div><small class="text-muted" id="pwText">Password strength</small></div>
-                <div class="col-md-6"><label class="form-label">Confirm Password</label><input type="password" class="form-control" id="confirmPw" required><div class="invalid-feedback">Passwords must match.</div></div>
-                <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="tfa" checked><label class="form-check-label" for="tfa">Two-factor authentication</label></div></div>
+                <div class="col-12"><label class="form-label" for="current_password">Current Password</label><input type="password" name="current_password" id="current_password" class="form-control" autocomplete="current-password" required></div>
+                <div class="col-md-6"><label class="form-label" for="password">New Password</label><input type="password" name="password" id="password" class="form-control" minlength="8" autocomplete="new-password" required></div>
+                <div class="col-md-6"><label class="form-label" for="password_confirmation">Confirm Password</label><input type="password" name="password_confirmation" id="password_confirmation" class="form-control" autocomplete="new-password" required></div>
               </div>
-              <div class="card-footer bg-transparent text-end"><button class="btn btn-primary px-4" data-loading-text="Updating...">Update Password</button></div>
+              <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary px-4">Update Password</button></div>
             </form>
           </div>
+
           <div class="tab-pane fade" id="notify">
-            <form class="card settings-form" novalidate>
+            <form class="card" method="POST" action="#">
               <div class="card-header">Notifications</div>
               <div class="card-body">
-                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="n1" checked><label class="form-check-label" for="n1">Email me when a new comment is posted</label></div>
-                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="n2" checked><label class="form-check-label" for="n2">Email me when a user registers</label></div>
-                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="n3"><label class="form-check-label" for="n3">Weekly analytics report</label></div>
-                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="n4" checked><label class="form-check-label" for="n4">Security alerts</label></div>
+                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" name="notify_new_comment" value="1" id="notify_new_comment"><label class="form-check-label" for="notify_new_comment">Email me when a new comment is posted</label></div>
+                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" name="notify_new_user" value="1" id="notify_new_user"><label class="form-check-label" for="notify_new_user">Email me when a user registers</label></div>
+                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" name="notify_weekly_report" value="1" id="notify_weekly_report"><label class="form-check-label" for="notify_weekly_report">Weekly analytics report</label></div>
+                <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" name="notify_security" value="1" id="notify_security"><label class="form-check-label" for="notify_security">Security alerts</label></div>
               </div>
-              <div class="card-footer bg-transparent text-end"><button class="btn btn-primary px-4" data-loading-text="Saving...">Save Preferences</button></div>
+              <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary px-4">Save Preferences</button></div>
             </form>
           </div>
         </div>
@@ -92,23 +103,3 @@
 </div>
 
 @endsection
-@push('script')
-<script>
-  const newPw = document.getElementById('newPw'), confirmPw = document.getElementById('confirmPw');
-  newPw.addEventListener('input', () => {
-    const v = newPw.value; let s = 0;
-    if (v.length >= 8) s++; if (/[A-Z]/.test(v)) s++; if (/[0-9]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
-    const map = [['0%', 'bg-danger', 'Too short'], ['25%', 'bg-danger', 'Weak'], ['50%', 'bg-warning', 'Fair'], ['75%', 'bg-info', 'Good'], ['100%', 'bg-success', 'Strong']][s];
-    const bar = document.getElementById('pwBar'); bar.style.width = map[0]; bar.className = 'progress-bar ' + map[1];
-    document.getElementById('pwText').textContent = map[2];
-  });
-  document.querySelectorAll('.settings-form').forEach(f => f.addEventListener('submit', e => {
-    e.preventDefault();
-    if (f.id === 'pwForm') confirmPw.setCustomValidity(confirmPw.value === newPw.value ? '' : 'mismatch');
-    if (!f.checkValidity()) { f.classList.add('was-validated'); return; }
-    const btn = f.querySelector('button[data-loading-text]');
-    btnLoading(btn, true);
-    setTimeout(() => { btnLoading(btn, false); f.classList.remove('was-validated'); toast('Settings saved'); }, 900);
-  }));
-</script>
-@endpush

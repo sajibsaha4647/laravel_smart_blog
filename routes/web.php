@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Admin\CategoryController;
 /*
 |--------------------------------------------------------------------------
 | Frontend Routes (Website)
@@ -40,10 +40,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:Super Admin|Ed
 Route::view('/', 'backend.index')->name('dashboard');
     Route::view('/posts', 'backend.posts')->name('posts.index');
     Route::view('/posts/create', 'backend.post-create')->name('posts.create');
-    Route::view('/categories', 'backend.categories')->name('categories.index');
+
+    Route::resource('categories', CategoryController::class)
+    ->except('show')
+    ->middleware('permission:manage categories');
+
     Route::view('/comments', 'backend.comments')->name('comments.index');
+    Route::view('/comments/edit', 'backend.comment-form')->name('comments.edit');
     Route::view('/users', 'backend.users')->name('users.index');
+    Route::view('/users/create', 'backend.user-form')->name('users.create');
     Route::view('/roles', 'backend.roles')->name('roles.index');
+    Route::view('/roles/create', 'backend.role-form')->name('roles.create');
     Route::view('/settings', 'backend.settings')->name('settings');
     Route::view('/ui-elements', 'backend.ui-elements')->name('ui-elements');
 });
