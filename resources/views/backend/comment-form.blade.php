@@ -11,6 +11,14 @@
       <nav><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{{ route('admin.dashboard') }}">Dashboard</a></li><li class="breadcrumb-item"><a href="{{ route('admin.comments.index') }}">Comments</a></li><li class="breadcrumb-item active">Edit</li></ol></nav>
     </div>
 
+    @if ($errors->any())
+  <div class="alert alert-danger">
+    @foreach ($errors->all() as $error)
+      <div>{{ $error }}</div>
+    @endforeach
+  </div>
+@endif
+
     <form class="card" method="POST" action="#">
       <div class="card-body">
         <div class="mb-3"><label class="form-label" for="name">Author</label><input type="text" name="name" id="name" class="form-control" required></div>
